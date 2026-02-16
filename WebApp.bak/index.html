@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Web App with Multiple Sections</title>
+    <style>
+        body, html {
+          margin: 0; padding: 0; height: 100%;
+        }
+        .grid-container {
+          display: grid;
+          grid-template-columns: 1fr 3fr;
+          grid-template-rows: 100vh;
+          height: 100vh;
+          gap: 10px;
+        }
+        header, nav, section, aside, footer {
+          padding: 10px;
+          border: 1px solid #ccc;
+          box-sizing: border-box;
+        }
+        nav {
+          background-color: #f4f4f4;
+        }
+        section {
+          background-color: #fff;
+          overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+<div class="grid-container">
+    <nav>
+        <h3>Navigation</h3>
+        <ul>
+            <li><a href="#Home" id="homeBtn">Home</a></li>
+            <li><a href="#StudentList">Student List</a></li>
+        </ul>
+    </nav>
+    <section>
+        <h2>Main Content</h2>
+        <p>This is your main content area.</p>
+    </section>
+    <section id="Home">
+        <h2>Services</h2>
+        <p>Home page</p>
+    </section>
+    <section id="StudentList">
+        <h2>Services</h2>
+        <p>List:</p>
+    </section>
+    <script>
+        document.getElementById('homeBtn').addEventListener('click', function(e) {
+          e.preventDefault(); // Stop default link navigation
+          location.hash = 'StudentList'; // Navigate to services section
+        });
+    </script>
+</div>
+</body>
+</html>
